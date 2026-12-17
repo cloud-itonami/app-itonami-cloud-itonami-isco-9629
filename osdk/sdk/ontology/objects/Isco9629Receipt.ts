@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco9629SchemeEntry } from './Isco9629SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ActorRun {
+export namespace Isco9629Receipt {
   export type PropertyKeys =
-    | 'advisorEngagedFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'runLabel'
-    | 'startedAt'
-    | 'stepCount'
-    | 'successFlag'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly producedDecisions: GovernorDecision.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9629SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorEngagedFlag'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisorEngagedFlag: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace ActorRun {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace ActorRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StepCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stepCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuccessFlag'
+     *   display name: 'RootCid'
      */
-    readonly successFlag: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ActorRun {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ActorRun, ActorRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9629Receipt, Isco9629Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorRun.Props = keyof ActorRun.Props,
-  > = $Osdk.Instance<ActorRun, OPTIONS, K>;
+    K extends keyof Isco9629Receipt.Props = keyof Isco9629Receipt.Props,
+  > = $Osdk.Instance<Isco9629Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorRun.Props = keyof ActorRun.Props,
+    K extends keyof Isco9629Receipt.Props = keyof Isco9629Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ActorRun extends $ObjectTypeDefinition {
+export interface Isco9629Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ActorRun';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco9629Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ActorRun.ObjectSet;
-    props: ActorRun.Props;
-    linksType: ActorRun.Links;
-    strictProps: ActorRun.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ActorRun';
-    description: 'A single execution of the ElementaryWorkActor state-graph, tracking advisor and governor interactions.';
-    displayName: 'Actor Run';
+    objectSet: Isco9629Receipt.ObjectSet;
+    props: Isco9629Receipt.Props;
+    linksType: Isco9629Receipt.Links;
+    strictProps: Isco9629Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9629Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9629.';
+    displayName: 'ISCO-9629 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface ActorRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedDecisions: $ObjectMetadata.Link<GovernorDecision, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco9629SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorEngagedFlag'
+       *   display name: 'CanonicalTargetId'
        */
-      advisorEngagedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface ActorRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface ActorRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      runLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'ReceiptId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StepCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      stepCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuccessFlag'
+       *   display name: 'RootCid'
        */
-      successFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ActorRun extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ActorRun';
+    rid: 'ri.Isco9629Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ActorRun = {
+export const Isco9629Receipt = {
   type: 'object',
-  apiName: 'ActorRun',
+  apiName: 'Isco9629Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ActorRun',
+    rid: 'ri.Isco9629Receipt',
   },
-} satisfies ActorRun & { internalDoNotUseMetadata: { rid: string } } as ActorRun;
+} satisfies Isco9629Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9629Receipt;

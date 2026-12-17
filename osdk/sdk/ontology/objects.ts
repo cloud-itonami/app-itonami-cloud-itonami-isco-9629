@@ -1,6 +1,6 @@
-export { ActorRun } from './objects/ActorRun.js';
-export { CrewRoster } from './objects/CrewRoster.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { SupplyOrder } from './objects/SupplyOrder.js';
-export { TaskAssignment } from './objects/TaskAssignment.js';
-export { WorkSite } from './objects/WorkSite.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco9629ConceptNode } from './objects/Isco9629ConceptNode.js';
+export { Isco9629CrosswalkEdge } from './objects/Isco9629CrosswalkEdge.js';
+export { Isco9629Receipt } from './objects/Isco9629Receipt.js';
+export { Isco9629SchemeEntry } from './objects/Isco9629SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
